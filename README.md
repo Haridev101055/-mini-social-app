@@ -1,4 +1,6 @@
 # Mini Social Post Application
+
+**Live app:** [https://mini-social-app-pearl.vercel.app/](https://mini-social-app-pearl.vercel.app/)
 A TaskPlanet-inspired social feed: React (Vite) + MUI, Node + Express, MongoDB Atlas, Cloudinary.
 
 ## Features
