@@ -20,7 +20,7 @@ function DemoFeed() {
   return (
     <Stack spacing={2}>
       <Typography variant="body2" color="text.secondary">
-        Sample feed · These demo posts appear until someone publishes the first post.
+        Sample posts · Read-only examples
       </Typography>
       {demoPosts.map((post) => (
         <Card key={post.id} component="article">
@@ -41,5 +41,10 @@ function DemoFeed() {
 }
 
 export default function Feed() {
-  return <PostList emptyContent={<DemoFeed />} />;
+  return (
+    <Stack spacing={2}>
+      <PostList emptyContent={false} />
+      <DemoFeed />
+    </Stack>
+  );
 }
