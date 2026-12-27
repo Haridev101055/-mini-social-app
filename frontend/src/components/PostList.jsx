@@ -7,7 +7,7 @@ import EmptyState from './EmptyState';
 import Loader from './Loader';
 
 // Shared by Feed and Profile: cursor pagination with infinite scroll.
-export default function PostList({ author, empty }) {
+export default function PostList({ author, empty, emptyContent }) {
   const [posts, setPosts] = useState([]);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(true);
@@ -52,7 +52,7 @@ export default function PostList({ author, empty }) {
   return (
     <Stack spacing={2}>
       {posts.map((p) => <PostCard key={p._id} post={p} onChange={change(p._id)} onDelete={drop} />)}
-      {!posts.length && !error && !hasMore && <EmptyState {...empty} />}
+      {!posts.length && !error && !hasMore && (emptyContent ?? <EmptyState {...empty} />)}
       {error && <Alert severity="error" action={<Button color="inherit" onClick={load}>Retry</Button>}>{error}</Alert>}
       {loading && <Loader />}
       {hasMore && !error && (
